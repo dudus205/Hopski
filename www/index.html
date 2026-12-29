@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="ikony/192.png"><link rel="apple-touch-icon" href="ikony/apple-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hopski">
+<meta name="apple-mobile-web-app-title" content="Hopski">
 <style>
 @font-face{font-family:"Barlow";font-weight:400;font-display:block;src:url(fonts/barlow-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0, U+D, U+20, U+A0, U+100-113, U+116-12B, U+12D-130, U+133-137, U+139-13E, U+140-148, U+14A-14D, U+14F-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1CE, U+1D4, U+1E5, U+1E7, U+1E9, U+1EF, U+1FF, U+218-21B, U+21F, U+228-229, U+237, U+259, U+292, U+2BC, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1EF2-1EF9, U+2020, U+20A3, U+20BA, U+20BD, U+2113}
 @font-face{font-family:"Barlow";font-weight:400;font-display:block;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");unicode-range:U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
@@ -28,7 +28,7 @@ button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 button.main{background:var(--hot)}
 button.soft{background:#1c133018;color:var(--ink)}
 button[disabled]{opacity:.5;cursor:default}
-.card{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 24px));max-height:calc(100% - 32px);overflow:auto;background:var(--paper);border-radius:24px;padding:18px 20px;box-shadow:0 12px 0 #0003}
+.card{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 24px));max-height:calc(100% - 28px - max(12px,var(--top,0px)));overflow:auto;background:var(--paper);border-radius:24px;padding:18px 20px;box-shadow:0 12px 0 #0003}
 h1{font:700 min(46px,12vw)/1 "Barlow Condensed",Barlow,sans-serif;margin:0}
 h2{font:700 30px/1.05 "Barlow Condensed",Barlow,sans-serif;margin:0}
 p{margin:6px 0 12px}
@@ -50,9 +50,9 @@ details{margin-top:6px}summary{cursor:pointer;font-weight:600;min-height:44px;di
 .notes{display:flex;gap:6px;margin:6px 0 10px;font:700 18px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
 .notes span{flex:1;text-align:center;padding:7px 0;border-radius:9px;background:#1c133014}.notes .cut{text-decoration:line-through;opacity:.45}
 [hidden]{display:none!important}
-#hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;color:#fff;pointer-events:none;font:700 24px/1.05 "Barlow Condensed",sans-serif;text-shadow:0 2px 0 #0006}
+#hud{position:fixed;top:max(12px,calc(var(--top,0px) + 6px));left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;color:#fff;pointer-events:none;font:700 24px/1.05 "Barlow Condensed",sans-serif;text-shadow:0 2px 0 #0006}
 #hud small{display:block;font:600 14px/1.3 Barlow,sans-serif}
-#tip{position:fixed;left:16px;right:16px;top:calc(max(12px,env(safe-area-inset-top)) + min(84px,13vh));text-align:center;color:#fff;font:700 27px/1.1 "Barlow Condensed",sans-serif;text-shadow:0 0 4px #1c1330,0 0 10px #1c1330,0 0 18px #1c1330;pointer-events:none}
+#tip{position:fixed;left:16px;right:16px;top:calc(max(12px,var(--top,0px)) + min(84px,13vh));text-align:center;color:#fff;font:700 27px/1.1 "Barlow Condensed",sans-serif;text-shadow:0 0 4px #1c1330,0 0 10px #1c1330,0 0 18px #1c1330;pointer-events:none}
 @media (max-width:350px){.set button{padding:8px;font-size:13px;gap:4px}.set i{width:32px;height:20px}.set i::after{width:14px;height:14px}.set [aria-checked=true] i::after{transform:translateX(12px)}#tProto{display:none}}
 @media (max-height:480px) and (min-width:640px){.card{width:min(760px,calc(100% - 24px));padding:14px 18px}#menu:not([hidden]),#res:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;align-items:start}#hills button{padding:6px 10px}}
 </style>
@@ -238,9 +238,13 @@ const pickDay=()=>{now=new Date();day=dayNo(now);return WORLDS[mix(day)%(day<=20
 const streak=()=>{const d=new Date(now);let n=0;if(!store('day.'+dayNo(d)))d.setDate(d.getDate()-1);while(n<999&&store('day.'+dayNo(d))){n++;d.setDate(d.getDate()-1)}return n};
 const md=m=>`<i class="md m${m}"></i>`;
 
-function size(){Z=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*Z;cv.height=H*Z;U0=Math.max(6.2,Math.min(W/50,H/62,13));U=U0*zoom;
+// Ile miejsca zajmuje zegar i wycięcie. iPhone po zapisaniu gry na ekranie czasem podaje 0, choć strona sięga pod zegar.
+const probe=document.body.appendChild(Object.assign(document.createElement('div'),{style:'position:fixed;top:0;visibility:hidden;pointer-events:none;height:env(safe-area-inset-top,0px)'}));
+let topIn=0;
+function safeTop(){const env=probe.offsetHeight,full=screen.height-innerHeight<20,portrait=innerHeight>innerWidth;topIn=env>=20?env:navigator.standalone===true&&portrait&&full&&screen.height>=812?59:navigator.standalone===true&&portrait&&full?20:env;document.documentElement.style.setProperty('--top',topIn+'px')}
+function size(){safeTop();Z=Math.min(2,devicePixelRatio||1);W=cv.clientWidth||innerWidth;H=cv.clientHeight||innerHeight;cv.width=W*Z;cv.height=H*Z;U0=Math.max(6.2,Math.min(W/50,H/62,13));U=U0*zoom;
   flakes=Array.from({length:46},(_,i)=>({x:mix(i+9)%1000/1000,y:mix(i+99)%1000/1000,r:1+mix(i)%3}))}
-addEventListener('resize',size);size();
+addEventListener('resize',size);size();for(const t of [120,600,1500])setTimeout(()=>{if(cv.clientHeight!==H||cv.clientWidth!==W||probe.offsetHeight!==topIn)size()},t);
 
 /* ---------- zapis na telefonie (wersja w przeglądarce) ---------- */
 const UA=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -257,9 +261,10 @@ function setLang(k,save){
   $('tTitle').textContent=L10.title;$('tHow').innerHTML=L10.how.map((t,i)=>i===3&&!hints?L10.how4:t).map(t=>`<li>${t}</li>`).join('');$('tHint').textContent=L10.hint;$('bHint').setAttribute('aria-checked',hints);$('tSnd').textContent=L10.snd;$('bSnd').setAttribute('aria-checked',sndOn);$('tHowT').textContent=L10.howT;$('tProto').textContent=window.Native?L10.protoApp:window.HOSTED?L10.protoWeb:L10.proto;instUI();
   const b=$('lang');b.textContent=L10.other;b.lang=L10.otherLang;b.setAttribute('aria-label',L10.swap);$('bMenu').textContent=L10.menu;
 }
+let taps=0;$('tTitle').onclick=()=>{if(++taps<5)return;const v=navigator.userAgent.match(/OS (\d+[_\d]*)|Android (\d+)|Version\/([\d.]+)/g)||[];$('tProto').textContent=`${v.join(' ')} | ekran ${screen.width}x${screen.height}, okno ${innerWidth}x${innerHeight}, płótno ${W}x${H} | góra ${probe.offsetHeight}/${topIn} | ikona ${navigator.standalone??'?'} | dźwięk ${snd?snd.a.state:'brak'}, ${navigator.audioSession?.type??'?'} | wibracje ${window.Native?'aplikacja':!!navigator.vibrate}`};
 $('lang').onclick=()=>{setLang(L10===T.pl?'en':'pl',true);menu()};
 $('bHint').onclick=()=>{hints=!hints;store('hints',hints);setLang(L10===T.pl?'pl':'en')};
-$('bSnd').onclick=()=>{sndOn=!sndOn;store('snd',sndOn);setLang(L10===T.pl?'pl':'en')};
+$('bSnd').onclick=()=>{sndOn=!sndOn;store('snd',sndOn);if(sndOn){sound();[523,784].forEach((q,i)=>setTimeout(()=>blip(q,.2,.3),i*110))}else quiet();setLang(L10===T.pl?'pl':'en')};
 function menu(){
   S=null;F=null;parts=[];$('res').hidden=true;$('hud').hidden=true;$('tip').hidden=true;$('menu').hidden=false;
   world=dayWorld=pickDay();const r=store('day.'+day),n=streak(),h=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now)/36e5);
@@ -318,7 +323,7 @@ addEventListener('keydown',e=>{if(!S||shown||!$('menu').hidden)return;if([' ','A
 addEventListener('keyup',e=>{keys[e.key]=false});
 addEventListener('blur',()=>{keys={}});
 document.addEventListener('visibilitychange',()=>{ // telefon, powiadomienie: skok zaczyna się od nowa, a próba nie przepada
-  if(document.hidden){snd?.a.suspend?.();if(S&&$('menu').hidden&&!shown&&!F&&(S.ph==='run'||S.ph==='air'))start(world,daily)}else{snd?.a.resume?.();if(S&&!$('menu').hidden)menu()}});
+  if(document.hidden){quiet();if(S&&$('menu').hidden&&!shown&&!F&&(S.ph==='run'||S.ph==='air'))start(world,daily)}else{size();if(S&&!$('menu').hidden)menu()}});
 
 function input(){
   if(S.ph==='air'&&S.jumped&&(keys.ArrowUp||keys.ArrowDown||S.kb)){S.kb=true;S.kAim=clamp((S.kAim??S.th)+((keys.ArrowUp?1:0)-(keys.ArrowDown?1:0))*62*DT,-45,60);return{down:true,aim:S.kAim,land:landKey}}
@@ -327,13 +332,21 @@ function input(){
 
 /* ---------- dźwięk wiatru ---------- */
 function sound(){
-  if(snd){snd.a.resume?.();return}
+  if(!sndOn||document.hidden)return;
+  if(snd){if(snd.a.state!=='running')snd.a.resume?.()?.catch?.(()=>{});return}
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{} // iPhone: graj też w trybie cichym, od tego jest wyłącznik w menu
   try{const a=new(window.AudioContext||window.webkitAudioContext)(),b=a.createBuffer(1,a.sampleRate*2,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-    const s=a.createBufferSource(),f=a.createBiquadFilter(),v=a.createGain();s.buffer=b;s.loop=true;f.type='bandpass';f.frequency.value=400;f.Q.value=.7;v.gain.value=0;s.connect(f).connect(v).connect(a.destination);s.start();snd={a,f,v,b}}catch{}
+    const s=a.createBufferSource(),f=a.createBiquadFilter(),v=a.createGain(),m=a.createDynamicsCompressor(),o=a.createGain();o.gain.value=1.5;m.connect(o).connect(a.destination);
+    s.buffer=b;s.loop=true;f.type='bandpass';f.frequency.value=400;f.Q.value=.7;v.gain.value=0;s.connect(f).connect(v).connect(m);s.start();snd={a,f,v,b,m};a.resume?.()?.catch?.(()=>{})}catch{}
 }
+function quiet(){try{snd?.a.close()}catch{}snd=null} // po powrocie z tła iPhone potrafi zostawić niemy dźwięk, więc buduję go od nowa
+for(const n of['touchend','pointerup','click','keydown'])addEventListener(n,sound,{capture:true,passive:true});
+const buzz=k=>window.Native?window.Native.tap(k):navigator.vibrate?.({light:20,medium:30,heavy:45,fall:[50,40,90]}[k]);
 
-function blip(f,d,vol,to){if(!snd||!sndOn)return;const a=snd.a,o=a.createOscillator(),v=a.createGain(),t=a.currentTime;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);
-  v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(a.destination);o.start(t);o.stop(t+d)}
+function blip(f,d,vol,to){ // głośnik telefonu nie gra basów, więc niskie tony idą oktawę wyżej i z dodatkiem składowej
+  if(!snd||!sndOn)return;const a=snd.a,t=a.currentTime+.005,k=f<250?2:1;
+  for(const [h,g0] of [[1,1],[2,.4]]){const o=a.createOscillator(),v=a.createGain();o.type='triangle';o.frequency.setValueAtTime(f*k*h,t);if(to)o.frequency.exponentialRampToValueAtTime(to*k*h,t+d);
+    v.gain.setValueAtTime(vol*g0*1.5,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(snd.m);o.start(t);o.stop(t+d)}}
 
 /* ---------- rysowanie ---------- */
 const sx=x=>(x-cam.x)*U+W*.36,sy=y=>(y-cam.y)*U+H*.45;
@@ -590,9 +603,9 @@ function effects(f,vx,vy,v,live){
   pv=hints&&live&&S.ph==='air'&&S.jumped&&S.prep===null?preview(S):null;
   if(!live)return;
   const e=S.ph==='air'&&S.jumped?'jump':S.ph;
-  if(e!==evt){if(e==='jump'){window.Native?.tap('medium');blip(130,.22,.35,320);shake=3;const k=S.q>.8?0:S.q>.45?1:S.off<0?2:3;popUp(L10.pop[k],['#35e07f','#fff','#ffb35c','#ffb35c'][k]);if(!k){blip(880,.18,.12,1320);if(!calm)puff(18,6)}}if(e==='slide'){const bad=S.out==='upadek'||S.out==='wywrotka';window.Native?.tap(bad?'fall':'heavy');blip(bad?90:150,.3,.5,45);shake=bad?11:6;if(!calm)puff(34,8);if(!bad&&snd&&sndOn){const a=snd.a,o=a.createBufferSource(),q=a.createBiquadFilter(),z=a.createGain(),t=a.currentTime;o.buffer=snd.b;q.type='bandpass';q.frequency.value=1300;q.Q.value=.8;z.gain.setValueAtTime(.001,t);z.gain.linearRampToValueAtTime(S.out==='telemark'?.22:.1,t+.25);z.gain.exponentialRampToValueAtTime(.001,t+1.9);o.connect(q).connect(z).connect(a.destination);o.start(t);o.stop(t+2)}}evt=e}
+  if(e!==evt){if(e==='jump'){buzz('medium');blip(130,.22,.35,320);shake=3;const k=S.q>.8?0:S.q>.45?1:S.off<0?2:3;popUp(L10.pop[k],['#35e07f','#fff','#ffb35c','#ffb35c'][k]);if(!k){blip(880,.18,.12,1320);if(!calm)puff(18,6)}}if(e==='slide'){const bad=S.out==='upadek'||S.out==='wywrotka';buzz(bad?'fall':'heavy');blip(bad?90:150,.3,.5,45);shake=bad?11:6;if(!calm)puff(34,8);if(!bad&&snd&&sndOn){const a=snd.a,o=a.createBufferSource(),q=a.createBiquadFilter(),z=a.createGain(),t=a.currentTime;o.buffer=snd.b;q.type='bandpass';q.frequency.value=1300;q.Q.value=.8;z.gain.setValueAtTime(.001,t);z.gain.linearRampToValueAtTime(S.out==='telemark'?.22:.1,t+.25);z.gain.exponentialRampToValueAtTime(.001,t+1.9);o.connect(q).connect(z).connect(snd.m);o.start(t);o.stop(t+2)}}evt=e}
   if(world.th&&S.ph==='air'&&!S.hot&&S.x>world.th[0]*world.K){S.hot=true;popUp(L10.hot,'#ffd23f');blip(300,.4,.12,620)}
-  if(pv&&S.touched&&S.x>12){const n=pv.tt<.7?3:pv.tt<1.15?2:pv.tt<1.6?1:0;if(n>beat){beat=n;blip(n===3?1040:620,n===3?.2:.09,.16);if(n===3)window.Native?window.Native.tap('light'):navigator.vibrate?.(30)}}
+  if(pv&&S.touched&&S.x>12){const n=pv.tt<.7?3:pv.tt<1.15?2:pv.tt<1.6?1:0;if(n>beat){beat=n;blip(n===3?1040:620,n===3?.2:.09,.16);if(n===3)buzz('light')}}
 }
 function frame(t){
   const f=Math.min(.05,(t-last)/1000||0);last=t;
@@ -607,7 +620,7 @@ function frame(t){
     const hi=S.ph==='air'?S.h.y(Math.max(0,S.x))-S.y:0,want=!live?(F?1.5:1.15):F&&F.t>TUM?2.2:S.ph==='gate'?1.7:S.ph==='run'?1.7-.3*clamp((S.v-8)/17,0,1):clamp(H*.48/U0/(hi+15),1.05,1.65);
     zoom+=(want-zoom)*(1-Math.exp(-f*(live?2.6:4)));U=U0*zoom;
     const k=1-Math.exp(-f*11),tx=S.x+(live?(S.ph==='run'||S.ph==='gate'?.1:.06)*W/U:0),ty=S.y-(live?.05*H/U:0)+(shown?H*.12/U:0);cam.x+=(tx-cam.x)*k;cam.y+=(ty-cam.y)*k;
-    if(snd){const v=S.ph==='air'||S.ph==='run'||S.ph==='slide'?Math.min(1,(S.ph==='air'?Math.hypot(S.vx,S.vy):S.v)/28):0;snd.v.gain.setTargetAtTime(shown||!sndOn?0:v*v*(S.ph==='air'?.3:.24),snd.a.currentTime,.12);snd.f.frequency.setTargetAtTime(220+v*v*1100,snd.a.currentTime,.1)}
+    if(snd){const v=S.ph==='air'||S.ph==='run'||S.ph==='slide'?Math.min(1,(S.ph==='air'?Math.hypot(S.vx,S.vy):S.v)/28):0;snd.v.gain.setTargetAtTime(shown||!sndOn?0:v*v*(S.ph==='air'?.55:.45),snd.a.currentTime,.12);snd.f.frequency.setTargetAtTime(220+v*v*1100,snd.a.currentTime,.1)}
     draw();
   }
   requestAnimationFrame(frame);

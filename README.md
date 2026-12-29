@@ -17,6 +17,8 @@ Gra dostaje ikonę, otwiera się na pełnym ekranie i działa bez internetu.
 
 Na iPhonie zapisz grę, zanim zaczniesz bić rekordy: wyniki z Safari mogą się nie przenieść.
 
+Wibracje działają na Androidzie. Safari na iPhonie nie pozwala na nie stronom, więc tam będą dopiero w wersji z App Store.
+
 ## Jak skakać
 
 1. **Trzymaj** palec, żeby ruszyć z belki.
