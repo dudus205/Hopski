@@ -1,0 +1,8 @@
+{
+  "appId": "pl.hopski.app",
+  "appName": "Hopski",
+  "webDir": "www",
+  "backgroundColor": "#2b2350",
+  "ios": { "contentInset": "never", "scrollEnabled": false },
+  "plugins": { "SplashScreen": { "launchShowDuration": 400, "launchAutoHide": true, "backgroundColor": "#2b2350" } }
+}

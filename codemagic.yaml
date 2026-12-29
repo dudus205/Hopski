@@ -1,0 +1,39 @@
+# Buduje grę na Macu w chmurze i wysyła ją do TestFlight.
+# Przed pierwszym użyciem: klucz z App Store Connect dodany w Codemagic pod nazwą "Klucz App Store".
+workflows:
+  iphone:
+    name: iPhone do TestFlight
+    max_build_duration: 45
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Klucz App Store
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: pl.hopski.app
+      vars:
+        XCODE_PROJECT: "ios/App/App.xcodeproj"
+        XCODE_SCHEME: "App"
+      node: 24
+      xcode: 27.2
+    scripts:
+      - name: Biblioteki
+        script: npm ci
+      - name: Test skoków
+        script: npm test
+      - name: Gra do projektu iPhone'a
+        script: npm run sync
+      - name: Podpis Apple
+        script: xcode-project use-profiles --project "$XCODE_PROJECT"
+      - name: Numer kompilacji
+        script: sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $PROJECT_BUILD_NUMBER;/g" "$XCODE_PROJECT/project.pbxproj"
+      - name: Aplikacja
+        script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
