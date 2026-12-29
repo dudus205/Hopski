@@ -1,6 +1,6 @@
 // Gra działa bez internetu. Przy połączeniu zawsze bierze najnowszą wersję, bez sieci otwiera zapisaną.
 const CACHE = 'hopski-1';
-const FILES = ['./', 'native.js', 'manifest.webmanifest', 'ikony/192.png', 'ikony/512.png', 'ikony/apple-180.png',
+const FILES = ['./', 'manifest.webmanifest', 'ikony/192.png', 'ikony/512.png', 'ikony/apple-180.png',
   ...['barlow-latin-400', 'barlow-latin-600', 'barlow-latin-ext-400', 'barlow-latin-ext-600', 'barlow-condensed-latin-700', 'barlow-condensed-latin-ext-700'].map(f => `fonts/${f}-normal.woff2`)];
 
 self.addEventListener('install', e => e.waitUntil(
@@ -19,7 +19,7 @@ self.addEventListener('fetch', e => {
     return x;
   });
   if (/\.(woff2|png|jpg)$/.test(u.pathname)) { e.respondWith(saved().then(x => x || fresh())); return; }
-  // strona i skrypt: najpierw sieć, ale przy słabym zasięgu nie każ czekać dłużej niż 3 s
+  // strona: najpierw sieć, ale przy słabym zasięgu nie każ czekać dłużej niż 3 s
   const net = fresh(); net.catch(() => {});
   e.waitUntil(net.catch(() => {}));
   e.respondWith((async () => {

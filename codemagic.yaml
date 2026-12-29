@@ -1,3 +1,4 @@
+# Dodatek: aplikacja na iPhone'a. Gra w przeglądarce nie potrzebuje tego pliku.
 # Buduje grę na Macu w chmurze i wysyła ją do TestFlight.
 # Przed pierwszym użyciem: klucz z App Store Connect dodany w Codemagic pod nazwą "Klucz App Store".
 workflows:
@@ -12,17 +13,17 @@ workflows:
         distribution_type: app_store
         bundle_identifier: pl.hopski.app
       vars:
-        XCODE_PROJECT: "ios/App/App.xcodeproj"
+        XCODE_PROJECT: "iphone/ios/App/App.xcodeproj"
         XCODE_SCHEME: "App"
       node: 24
       xcode: 27.2
     scripts:
       - name: Biblioteki
-        script: npm ci
+        script: cd iphone && npm ci
       - name: Test skoków
         script: npm test
       - name: Gra do projektu iPhone'a
-        script: npm run sync
+        script: cd iphone && npm run sync
       - name: Podpis Apple
         script: xcode-project use-profiles --project "$XCODE_PROJECT"
       - name: Numer kompilacji

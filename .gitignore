@@ -1,7 +1,9 @@
 node_modules
 .DS_Store
+iphone/web
+iphone/ios/App/CapApp-SPM/symlinks
+# nigdy nie wgrywaj kluczy, certyfikatów ani haseł
 *.p8
 *.p12
 *.mobileprovision
 .env
-ios/App/CapApp-SPM/symlinks
