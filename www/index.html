@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Hopski</title>
+<meta name="description" content="Hopski: codziennie jedna zmyślona skocznia, jeden palec i jedna próba. Darmowa gra w przeglądarce.">
+<meta name="theme-color" content="#2b2350">
+<meta property="og:title" content="Hopski"><meta property="og:description" content="Jedna zmyślona skocznia dziennie, jeden palec, jedna próba. Jak daleko polecisz?">
+<meta property="og:type" content="website"><meta property="og:url" content="https://dudus205.github.io/Hopski/"><meta property="og:image" content="https://dudus205.github.io/Hopski/ikony/podglad.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="ikony/192.png"><link rel="apple-touch-icon" href="ikony/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hopski">
 <style>
 @font-face{font-family:"Barlow";font-weight:400;font-display:block;src:url(fonts/barlow-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0, U+D, U+20, U+A0, U+100-113, U+116-12B, U+12D-130, U+133-137, U+139-13E, U+140-148, U+14A-14D, U+14F-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1CE, U+1D4, U+1E5, U+1E7, U+1E9, U+1EF, U+1FF, U+218-21B, U+21F, U+228-229, U+237, U+259, U+292, U+2BC, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1EF2-1EF9, U+2020, U+20A3, U+20BA, U+20BD, U+2113}
 @font-face{font-family:"Barlow";font-weight:400;font-display:block;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");unicode-range:U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
@@ -13,7 +21,7 @@
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:block;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");unicode-range:U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
 :root{--ink:#1c1330;--paper:#fff7f1;--hot:#e5243f}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overflow:hidden;background:#2b2350;color:var(--ink);color-scheme:light;font:16px/1.45 Barlow,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#2b2350;color:var(--ink);color-scheme:light;font:16px/1.45 Barlow,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 button{font:600 17px/1.2 Barlow,system-ui,sans-serif;min-height:48px;padding:10px 18px;border:0;border-radius:14px;background:var(--ink);color:#fff;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
@@ -65,6 +73,7 @@ details{margin-top:6px}summary{cursor:pointer;font-weight:600;min-height:44px;di
     <p class="small" id="tTrain" style="margin:0 0 6px"></p>
     <div id="hills" class="row"></div>
     <div class="set"><button class="soft" id="bHint" role="switch"><span id="tHint"></span><i></i></button><button class="soft" id="bSnd" role="switch"><span id="tSnd"></span><i></i></button></div>
+    <button class="main" id="bInst" hidden style="width:100%;margin-top:8px"></button><p class="small" id="tInst" role="status" hidden></p>
     <p class="small" id="tProto"></p>
   </div>
 </section>
@@ -84,6 +93,7 @@ details{margin-top:6px}summary{cursor:pointer;font-weight:600;min-height:44px;di
 </section>
 
 <script src="native.js"></script>
+<script>window.HOSTED=!window.Native&&/^https?:$/.test(location.protocol)</script>
 <script>
 /*SIM-START  Czysta symulacja: stały krok, bez DOM. Ten sam plik może później działać na serwerze. */
 const MEDALS=[62,85,105,125];
@@ -202,7 +212,7 @@ const T={
     out:{telemark:'Telemark!','dwie nogi':'Lądowanie na dwie nogi',upadek:'Upadek',wywrotka:'Wywrotka w powietrzu'},rec:' Nowy rekord',pts:'pkt',oof:['ŁUP!','BĘC!','AUĆ!','BONK!'],
     ok:'Wybicie w punkt.',early:m=>`Wybicie za wcześnie o ${m} ms.`,never:'Palec nie puścił progu.',late:m=>`Wybicie za późno o ${m} ms.`,
     why:{brak:'Puść palec przed lądowaniem.','późno':'Puść palec trochę wcześniej.','wcześnie':'Palec puszczony za wysoko nad zeskokiem.',twardo:'Twarde lądowanie. Puść palec niżej nad zeskokiem.','':''},tumble:'Narty uciekły z jasnego łuku.',
-    again:'Jeszcze raz',trainHere:'Trenuj na tej skoczni',copy:'Kopiuj wynik',share:'Wyślij wynik',protoApp:'Wyniki zostają tylko na tym telefonie.',copied:'Skopiowano',noCopy:'Nie udało się skopiować',menu:'Menu',
+    again:'Jeszcze raz',trainHere:'Trenuj na tej skoczni',copy:'Kopiuj wynik',share:'Wyślij wynik',protoApp:'Wyniki zostają tylko na tym telefonie.',protoWeb:'Wyniki zostają tylko na tym urządzeniu.',inst:'Zapisz grę na telefonie',instIos:'W Safari stuknij Udostępnij (czasem ukryte pod ⋯), a potem „Do ekranu początkowego”.',instAnd:'Otwórz menu przeglądarki ⋮ i wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.',copied:'Skopiowano',noCopy:'Nie udało się skopiować',menu:'Menu',
     sTrain:'(trening)',sOut:{telemark:'Telemark','dwie nogi':'Dwie nogi',upadek:'Gleba',wywrotka:'Gleba'},beat:'Przebijesz?',
     wind:(h,v)=>`Wiatr ${h?'pod narty':'w plecy'} ${v} m/s`,tHold:'Dotknij i trzymaj',tEdge:'Puść na czerwonym progu',tEarly:'Za wcześnie!',tDrag:'Dotknij i przesuwaj',tReady:'Szykuj się…',tLand:'Puść!'},
   en:{loc:'en-GB',title:'Hopski',other:'PL',otherLang:'pl',swap:'Przełącz na polski',hills:{kotlina:'Frost Hollow',ksiezyc:'Sea of Tranquillity',wydma:'Great Dune',wulkan:'Sneezing Volcano'},
@@ -215,7 +225,7 @@ const T={
     out:{telemark:'Telemark!','dwie nogi':'Two-footed landing',upadek:'Fall',wywrotka:'Tumbled in the air'},rec:' New record',pts:'pts',oof:['THUD!','SPLAT!','OUCH!','BONK!'],
     ok:'Perfect take-off.',early:m=>`Take-off ${m} ms too early.`,never:'You never released at the edge.',late:m=>`Take-off ${m} ms too late.`,
     why:{brak:'Release your finger before landing.','późno':'Release a little earlier.','wcześnie':'You released too high above the slope.',twardo:'Hard landing. Release closer to the slope.','':''},tumble:'Your skis left the bright arc.',
-    again:'Jump again',trainHere:'Train on this hill',copy:'Copy result',share:'Share result',protoApp:'Results stay on this phone only.',copied:'Copied',noCopy:'Could not copy',menu:'Menu',
+    again:'Jump again',trainHere:'Train on this hill',copy:'Copy result',share:'Share result',protoApp:'Results stay on this phone only.',protoWeb:'Results stay on this device only.',inst:'Save the game to your phone',instIos:'In Safari tap Share (sometimes hidden under ⋯), then “Add to Home Screen”.',instAnd:'Open the browser menu ⋮ and choose “Install app” or “Add to Home screen”.',copied:'Copied',noCopy:'Could not copy',menu:'Menu',
     sTrain:'(training)',sOut:{telemark:'Telemark','dwie nogi':'Two feet',upadek:'Wipeout',wywrotka:'Wipeout'},beat:'Can you beat it?',
     wind:(h,v)=>`${h?'Headwind':'Tailwind'} ${v} m/s`,tHold:'Touch and hold',tEdge:'Release at the red edge',tEarly:'Too early!',tDrag:'Touch and drag',tReady:'Get ready…',tLand:'Release!'}
 };
@@ -233,10 +243,19 @@ function size(){Z=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.
   flakes=Array.from({length:46},(_,i)=>({x:mix(i+9)%1000/1000,y:mix(i+99)%1000/1000,r:1+mix(i)%3}))}
 addEventListener('resize',size);size();
 
+/* ---------- zapis na telefonie (wersja w przeglądarce) ---------- */
+const UA=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let instEv=null,instDone=navigator.standalone===true||['standalone','fullscreen'].some(m=>matchMedia(`(display-mode:${m})`).matches);
+function instUI(){$('bInst').textContent=L10.inst;$('tInst').textContent=iOS?L10.instIos:L10.instAnd;$('bInst').hidden=!window.HOSTED||!!window.Native||instDone||!(instEv||iOS||/Android/i.test(UA));if($('bInst').hidden)$('tInst').hidden=true}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;instUI()});
+addEventListener('appinstalled',()=>{instDone=true;instUI()});
+$('bInst').onclick=async()=>{if(!instEv){$('tInst').hidden=false;return}const e=instEv;instEv=null;e.prompt();const c=await e.userChoice;if(c?.outcome==='accepted')instDone=true;instUI()};
+const canShare=()=>!!window.Native||(!!window.HOSTED&&!!navigator.share);
+
 /* ---------- ekrany ---------- */
 function setLang(k,save){
   L10=T[k];if(save)store('lang',k);document.documentElement.lang=k;document.title=L10.title;cv.setAttribute('aria-label',L10.aria);
-  $('tTitle').textContent=L10.title;$('tHow').innerHTML=L10.how.map((t,i)=>i===3&&!hints?L10.how4:t).map(t=>`<li>${t}</li>`).join('');$('tHint').textContent=L10.hint;$('bHint').setAttribute('aria-checked',hints);$('tSnd').textContent=L10.snd;$('bSnd').setAttribute('aria-checked',sndOn);$('tHowT').textContent=L10.howT;$('tProto').textContent=window.Native?L10.protoApp:L10.proto;
+  $('tTitle').textContent=L10.title;$('tHow').innerHTML=L10.how.map((t,i)=>i===3&&!hints?L10.how4:t).map(t=>`<li>${t}</li>`).join('');$('tHint').textContent=L10.hint;$('bHint').setAttribute('aria-checked',hints);$('tSnd').textContent=L10.snd;$('bSnd').setAttribute('aria-checked',sndOn);$('tHowT').textContent=L10.howT;$('tProto').textContent=window.Native?L10.protoApp:window.HOSTED?L10.protoWeb:L10.proto;instUI();
   const b=$('lang');b.textContent=L10.other;b.lang=L10.otherLang;b.setAttribute('aria-label',L10.swap);$('bMenu').textContent=L10.menu;
 }
 $('lang').onclick=()=>{setLang(L10===T.pl?'en':'pl',true);menu()};
@@ -276,15 +295,16 @@ function finish(){
   $('rWhy').textContent=S.out==='wywrotka'?L10.tumble:S.out!=='telemark'?L10.why[S.why]:S.g[lowest]>=88?L10.clean:lowest===0?(S.off<0?L10.early(ms):S.rel===null?L10.never:L10.late(ms)):lowest===1?(Math.abs(avg)<4?L10.shaky:avg>0?L10.high:L10.low):L10.later;
   if(sndOn){if(rec||S.medal>2)[523,659,784,1047].forEach((q,i)=>setTimeout(()=>blip(q,.25,.14),i*95))}
   if(!calm&&(S.medal>2||(rec&&best&&S.medal)))conf=Array.from({length:70},(_,i)=>({x:Math.random()*W,y:-Math.random()*H*.5,v:120+Math.random()*160,s:4+Math.random()*5,c:['#e5243f','#ffd23f','#3fb6c9','#35e07f','#fff'][i%5],p:Math.random()*7}));
-  $('bAgain').textContent=daily?L10.trainHere:L10.again;$('bCopy').textContent=window.Native?L10.share:L10.copy;$('res').hidden=false;$('bAgain').focus({preventScroll:true});
+  $('bAgain').textContent=daily?L10.trainHere:L10.again;$('bCopy').textContent=canShare()?L10.share:L10.copy;$('res').hidden=false;$('bAgain').focus({preventScroll:true});
 }
 $('bDaily').onclick=()=>start(dayWorld,true);
 $('hills').onclick=e=>{const b=e.target.closest('button');if(b)start(WORLDS[+b.dataset.i],false)};
 $('bAgain').onclick=()=>start(world,false);$('bMenu').onclick=menu;
 $('bCopy').onclick=async()=>{
   const d=now.toLocaleDateString(L10.loc,{day:'numeric',month:'short'}),sq=v=>'🟩'.repeat(Math.round(v/20))+'⬜'.repeat(5-Math.round(v/20));
-  const t=`${L10.title} ${daily?d:L10.sTrain}\n${L10.hills[world.id]}: ${pl(S.dist)} m, ${pl(S.pts)} ${L10.pts} ${['','🥉','🥈','🥇','💎'][S.medal]}\n${S.g.map((v,i)=>sq(v)+' '+L10.part[i].toLowerCase()).join('\n')}\n${L10.sOut[S.out]}. ${L10.beat}`;
+  let t=`${L10.title} ${daily?d:L10.sTrain}\n${L10.hills[world.id]}: ${pl(S.dist)} m, ${pl(S.pts)} ${L10.pts} ${['','🥉','🥈','🥇','💎'][S.medal]}\n${S.g.map((v,i)=>sq(v)+' '+L10.part[i].toLowerCase()).join('\n')}\n${L10.sOut[S.out]}. ${L10.beat}`;
   if(window.Native){window.Native.share(t);return}
+  if(window.HOSTED){t+='\n'+location.origin+location.pathname;if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(t);$('bCopy').textContent=L10.copied}catch{$('bCopy').textContent=L10.noCopy}
 };
 
@@ -600,6 +620,9 @@ store.b=Object.fromEntries(WORLDS.map(w=>[w.id,store('best.'+w.id)?.path]));
 store.d=Object.fromEntries(WORLDS.map(w=>[w.id,store('best.'+w.id)?.dist]));
 menu();requestAnimationFrame(frame);
 }
+</script>
+<script>
+if(window.HOSTED&&'serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));navigator.storage?.persist?.().catch(()=>{})}
 </script>
 </body>
 </html>

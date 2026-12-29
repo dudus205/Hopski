@@ -1,4 +1,15 @@
-# Hopski: droga do App Store
+# Hopski
+
+**[Zagraj w przeglądarce](https://dudus205.github.io/Hopski/)**: codziennie jedna zmyślona skocznia, jeden palec i jedna próba.
+
+Grę można zapisać na telefonie i potem grać bez internetu:
+
+- **Android (Chrome):** przycisk „Zapisz grę na telefonie” w menu gry.
+- **iPhone (Safari):** Udostępnij, a potem „Do ekranu początkowego”.
+
+Każda zmiana w folderze `www` na gałęzi `main` trafia na stronę automatycznie (`.github/workflows/strona.yml`).
+
+# Droga do App Store
 
 Projekt jest gotowy do zbudowania w chmurze. Nie potrzebujesz Maca. Wszystkie kroki zrobisz w przeglądarce i na iPhonie.
 
@@ -12,7 +23,7 @@ Projekt jest gotowy do zbudowania w chmurze. Nie potrzebujesz Maca. Wszystkie kr
 
 ## 2. Kod na GitHubie
 
-Załóż **prywatne** repozytorium `hopski` i wgraj całą zawartość tego folderu, razem z `codemagic.yaml`. Plik ma leżeć w głównym katalogu repozytorium.
+Gotowe: to repozytorium. Jest publiczne, więc nigdy nie wgrywaj tu kluczy, certyfikatów ani haseł.
 
 ## 3. Aplikacja u Apple
 
@@ -22,7 +33,7 @@ Załóż **prywatne** repozytorium `hopski` i wgraj całą zawartość tego fold
 
 ## 4. Codemagic
 
-1. Załóż konto na [codemagic.io](https://codemagic.io) przez GitHuba i dodaj repozytorium `hopski`.
+1. Załóż konto na [codemagic.io](https://codemagic.io) przez GitHuba i dodaj repozytorium `Hopski`.
 2. **Team settings**, **Team integrations**, **Developer Portal**, **Manage keys**, **Add key**. Nazwij klucz dokładnie `Klucz App Store`, wpisz oba identyfikatory i wgraj plik `.p8`.
 3. **Team settings**, **codemagic.yaml settings**, **Code signing identities**, **iOS certificates**, **Generate certificate**: typ **Apple Distribution**. Od razu pobierz certyfikat i hasło, bo drugi raz się nie da.
 4. [Profiles](https://developer.apple.com/account/resources/profiles/list) u Apple: plus, **App Store Connect**, wybierz `pl.hopski.app` i nowy certyfikat, nazwij `Hopski sklep`.

@@ -1,0 +1,23 @@
+{
+  "name": "Hopski",
+  "short_name": "Hopski",
+  "description": "Codziennie jedna zmyślona skocznia, jeden palec i jedna próba.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#2b2350",
+  "theme_color": "#2b2350",
+  "categories": ["games", "sports"],
+  "icons": [
+    { "src": "ikony/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikony/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikony/maska-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "ikony/zrzut-1.jpg", "sizes": "660x1434", "type": "image/jpeg", "form_factor": "narrow", "label": "Menu gry" },
+    { "src": "ikony/zrzut-2.jpg", "sizes": "660x1434", "type": "image/jpeg", "form_factor": "narrow", "label": "Lot nad Kichającym Wulkanem" }
+  ]
+}

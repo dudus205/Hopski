@@ -1,2 +1,7 @@
 node_modules
 .DS_Store
+*.p8
+*.p12
+*.mobileprovision
+.env
+ios/App/CapApp-SPM/symlinks
